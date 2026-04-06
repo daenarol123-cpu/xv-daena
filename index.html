@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XV de Daena</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --rosa-soft: #f8e1e1;
+            --verde-hoja: #8ba888;
+            --texto: #5a5a5a;
+            --dorado: #c5a059;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Montserrat', sans-serif;
+            color: var(--texto);
+            background-color: #fffaf9;
+            line-height: 1.6;
+        }
+
+        /* Fondo decorativo inspirado en tu imagen */
+        .header-bg {
+            background-image: url('tu-imagen.jpg'); /* Asegúrate de que el nombre del archivo coincida */
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: left center;
+            padding: 100px 20px;
+            text-align: center;
+            background-color: white;
+        }
+
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4rem;
+            color: var(--dorado);
+            margin-bottom: 10px;
+        }
+
+        .intro-text {
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            padding: 20px;
+        }
+
+        section {
+            padding: 60px 20px;
+            text-align: center;
+            border-bottom: 1px solid var(--rosa-soft);
+        }
+
+        /* Sección 1: Cuenta Regresiva */
+        #countdown {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: var(--verde-hoja);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            background-color: var(--dorado);
+        }
+
+        /* Sección 2: Itinerario */
+        .itinerario-item {
+            margin: 15px 0;
+            font-size: 1.1rem;
+        }
+
+        /* Sección 3: Dress Code */
+        .dress-code-box {
+            background-color: #fdf2f2;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .warning {
+            color: #b55d5d;
+            font-weight: bold;
+            margin-top: 15px;
+            text-transform: uppercase;
+        }
+
+        /* Responsivo */
+        @media (max-width: 600px) {
+            h1 { font-size: 2.5rem; }
+            .header-bg { background-position: top center; padding-top: 250px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-bg">
+        <h1>XV de Daena</h1>
+        <p class="intro-text">
+            Con mucha alegría te invito a celebrar conmigo un día muy especial en mi vida. 
+            Acompáñame a festejar mis XV años y a crear recuerdos inolvidables juntos.
+        </p>
+    </div>
+
+    <section>
+        <h2>Faltan:</h2>
+        <div id="countdown">
+            <div id="days"></div>
+            <div id="hours"></div>
+            <div id="minutes"></div>
+            <div id="seconds"></div>
+        </div>
+        <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=XV+de+Daena&dates=20260801T190000Z/20260802T020000Z" class="btn" target="_blank">Recordatorio</a>
+    </section>
+
+    <section>
+        <h2>Itinerario</h2>
+        <div class="itinerario-item"><strong>7:00 pm - 8:00 pm</strong> | Misa</div>
+        <a href="https://maps.app.goo.gl/21P2PJpaZStUgyMS7" class="btn" style="background-color: var(--dorado);">Ver ubicación misa</a>
+        
+        <div class="itinerario-item" style="margin-top: 40px;"><strong>9:00 pm - 10:00 pm</strong> | Cena</div>
+        <div class="itinerario-item"><strong>10:00 pm - 11:00 pm</strong> | Bailes tradicionales</div>
+        <div class="itinerario-item"><strong>11:00 pm - 2:00 am</strong> | Pista abierta</div>
+        <a href="https://maps.app.goo.gl/4ukYvW2tRobhuKac9" class="btn" style="background-color: var(--dorado);">Ver ubicación salón</a>
+    </section>
+
+    <section>
+        <h2>Dress Code</h2>
+        <div class="dress-code-box">
+            <p><strong>De preferencia:</strong> Elegante</p>
+            <p><strong>Colores sugeridos:</strong> Negro, azul marino, vino, verde esmeralda, gris, tonos metálicos o incluso lo que te haga sentir lind@.</p>
+            <p class="warning">FAVOR DE evitar tonos claros similares al vestido de la quinceañera (blush/champagne o cualquier ROSA).</p>
+        </div>
+    </section>
+
+    <section>
+        <p>Te espero para celebrar juntos este sueño hecho realidad, es por eso que necesito la confirmación de tu asistencia.</p>
+        <br>
+        <a href="https://wa.me/524494545206?text=Hola%20Daena,%20confirmo%20mi%20asistencia%20a%20tus%20XV" class="btn">Confirma aquí</a>
+    </section>
+
+    <script>
+        // Lógica de la Cuenta Regresiva
+        const targetDate = new Date("Aug 1, 2026 19:00:00").getTime();
+
+        const timer = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerHTML = days + "d";
+            document.getElementById("hours").innerHTML = hours + "h";
+            document.getElementById("minutes").innerHTML = minutes + "m";
+            document.getElementById("seconds").innerHTML = seconds + "s";
+
+            if (distance < 0) {
+                clearInterval(timer);
+                document.getElementById("countdown").innerHTML = "¡Es hoy!";
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
